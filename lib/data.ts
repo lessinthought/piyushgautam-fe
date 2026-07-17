@@ -1,7 +1,7 @@
 export const profile = {
   name: "Piyush Gautam",
-  role: "Senior Software Engineer",
-  company: "SigmaRed",
+  role: "Founder & Engineer",
+  company: "Cernis",
   location: "Bengaluru, India",
   email: "piyushgautamtg@gmail.com",
   phone: "+91 98201 97246",
@@ -141,14 +141,14 @@ export const projects: Project[] = [
 
 export const aboutBio = [
   "I built a CPU out of NAND gates once, and I've been working my way up the stack ever since.",
-  "Right now I'm building Cernis, a hiring platform that takes the funnel off founders' plates: source, assess, shortlist, done. Day job is Senior Software Engineer at SigmaRed.",
-  "Before that: LLM and multi-agent systems at Piramal, real-time 3D avatars and AI motion capture at Flam, and a Vuforia-style cloud image-recognition stack before that.",
+  "Right now I'm building Cernis full time — a hiring platform that takes the funnel off founders' plates: source, assess, shortlist, done.",
+  "Before that: AI compliance tooling at SigmaRed, LLM and multi-agent systems at Piramal, real-time 3D avatars and AI motion capture at Flam, and a Vuforia-style cloud image-recognition stack before that.",
   "I care about the parts that are easy to skip — auth that holds, logs you can read at 2am, and frames that land on a mid-range phone. Systems, compilers, and graphics are the things I read about for fun.",
 ];
 
 export const aboutFacts = [
-  { label: "Building", value: "Cernis" },
-  { label: "Day job", value: "Senior SWE @ SigmaRed" },
+  { label: "Now", value: "Founder @ Cernis" },
+  { label: "Before", value: "SigmaRed · Piramal · Flam" },
   { label: "Based", value: "Bengaluru, India" },
   { label: "Stack", value: "TS · Python · Three.js · AWS" },
 ];

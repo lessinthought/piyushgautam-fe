@@ -77,8 +77,9 @@ export function Contact() {
               >
                 Cernis ↗
               </a>{" "}
-              and open to <strong className="text-zap">senior roles and consulting</strong>{" "}
-              out of Bengaluru.
+              full time, and open to{" "}
+              <strong className="text-zap">consulting and select senior roles</strong> out of
+              Bengaluru.
             </p>
           </div>
 

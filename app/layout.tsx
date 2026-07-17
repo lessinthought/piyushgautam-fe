@@ -25,12 +25,12 @@ const mono = Space_Mono({
 export const metadata: Metadata = {
   title: "Piyush Gautam — From Nand to Production",
   description:
-    "Senior Software Engineer in Bengaluru, building Cernis. AI systems, backends, and real-time graphics.",
+    "Founder & engineer in Bengaluru, building Cernis. AI systems, backends, and real-time graphics.",
   authors: [{ name: "Piyush Gautam" }],
   openGraph: {
     title: "Piyush Gautam — From Nand to Production",
     description:
-      "Senior SWE in Bengaluru, building Cernis. AI systems, backends, and real-time graphics.",
+      "Founder & engineer in Bengaluru, building Cernis. AI systems, backends, and real-time graphics.",
     type: "website",
   },
 };

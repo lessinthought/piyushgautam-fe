@@ -82,7 +82,7 @@ export function Hero() {
             "FROM NAND TO PRODUCTION",
             "LLMS · AGENTS · COMPILERS",
             "BENGALURU · IST",
-            "EX-PIRAMAL · EX-FLAM",
+            "EX-SIGMARED · EX-PIRAMAL · EX-FLAM",
             "IIT KGP '24",
           ]}
           size="sm"
@@ -183,9 +183,10 @@ export function Hero() {
                 >
                   <strong>Cernis</strong> ↗
                 </a>
-                , a hiring platform that takes the funnel off founders&apos; plates. Senior
-                SWE at <strong>SigmaRed</strong> by day. LLMs, multi-agent systems,
-                compilers, real-time graphics.
+                , a hiring platform that takes the funnel off founders&apos; plates.
+                Previously <strong>SigmaRed</strong>, <strong>Piramal</strong>, and{" "}
+                <strong>Flam</strong>. LLMs, multi-agent systems, compilers, real-time
+                graphics.
               </span>
             </div>
           </div>
@@ -228,9 +229,9 @@ export function Hero() {
         {/* Bottom info row */}
         <div className="grid grid-cols-2 gap-4 border-t-2 border-ink pt-6 font-mono text-[11px] uppercase md:grid-cols-4 md:text-xs">
           {[
-            { k: "Building", v: profile.building.name },
             { k: "Role", v: profile.role },
             { k: "At", v: profile.company },
+            { k: "Before", v: "SigmaRed · Piramal · Flam" },
             { k: "Based", v: "Bengaluru, IN" },
           ].map((item) => (
             <div key={item.k} className="flex flex-col gap-1">
