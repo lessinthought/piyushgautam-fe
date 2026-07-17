@@ -76,12 +76,12 @@ export function Hero() {
         <Marquee
           items={[
             "OPEN TO WORK",
-            "BUILDING AI SYSTEMS",
-            "BENGALURU → NYC",
-            "INCOMING NYU MSCS '26",
+            "BUILDING CERNIS",
+            "CERNIS.AI",
+            "HIRING, OFF YOUR PLATE",
             "FROM NAND TO PRODUCTION",
             "LLMS · AGENTS · COMPILERS",
-            "READS PAPERS FOR FUN",
+            "BENGALURU · IST",
             "EX-PIRAMAL · EX-FLAM",
             "IIT KGP '24",
           ]}
@@ -157,12 +157,14 @@ export function Hero() {
                   <span className="text-coral">●REC</span>
                 </div>
               </div>
-              <div
-                aria-hidden
-                className="absolute -bottom-3 -right-3 brut-border bg-coral px-3 py-1 font-mono text-[10px] uppercase text-bone"
+              <a
+                href={profile.building.url}
+                target="_blank"
+                rel="noreferrer"
+                className="absolute -bottom-3 -right-3 cursor-pointer brut-border bg-coral px-3 py-1 font-mono text-[10px] uppercase text-bone transition hover:bg-ink hover:text-zap"
               >
-                NYC &apos;26
-              </div>
+                Building {profile.building.name} ↗
+              </a>
             </div>
           </div>
         </div>
@@ -172,7 +174,18 @@ export function Hero() {
           <div className="col-span-12 md:col-span-6 lg:col-span-5">
             <div className="reveal-line block">
               <span className="sub-reveal block max-w-md text-base leading-relaxed md:text-xl">
-                Building <strong>AI systems</strong> in Bengaluru. Senior SWE at <strong>SigmaRed</strong> today; incoming <strong>MSCS at NYU</strong> later this year. LLMs, multi-agent systems, compilers, real-time graphics — first principles, all the way up.
+                Building{" "}
+                <a
+                  href={profile.building.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-coral decoration-2 underline-offset-4 hover:text-coral"
+                >
+                  <strong>Cernis</strong> ↗
+                </a>
+                , a hiring platform that takes the funnel off founders&apos; plates. Senior
+                SWE at <strong>SigmaRed</strong> by day. LLMs, multi-agent systems,
+                compilers, real-time graphics.
               </span>
             </div>
           </div>
@@ -215,10 +228,10 @@ export function Hero() {
         {/* Bottom info row */}
         <div className="grid grid-cols-2 gap-4 border-t-2 border-ink pt-6 font-mono text-[11px] uppercase md:grid-cols-4 md:text-xs">
           {[
+            { k: "Building", v: profile.building.name },
             { k: "Role", v: profile.role },
             { k: "At", v: profile.company },
-            { k: "Next", v: "NYU MSCS '26" },
-            { k: "Move", v: "BLR → NYC" },
+            { k: "Based", v: "Bengaluru, IN" },
           ].map((item) => (
             <div key={item.k} className="flex flex-col gap-1">
               <span className="opacity-50">{item.k}</span>

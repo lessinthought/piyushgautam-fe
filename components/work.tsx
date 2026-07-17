@@ -11,7 +11,7 @@ export function Work() {
     <section id="work" className="relative w-full border-b-2 border-ink bg-bone">
       <div className="border-b-2 border-ink bg-ink py-2 text-zap">
         <Marquee
-          items={["WORK", "CASE STUDIES", "SHIPPED", "06 PROJECTS", "AI · BACKEND · GRAPHICS"]}
+          items={["WORK", "CASE STUDIES", "SHIPPED", "07 PROJECTS", "AI · BACKEND · GRAPHICS"]}
           size="sm"
         />
       </div>
@@ -92,6 +92,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </span>
         ))}
       </div>
+
+      {project.link && (
+        <a
+          href={project.link.url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="mt-4 inline-block cursor-pointer brut-border bg-zap px-3 py-2 font-mono text-[11px] uppercase tracking-tight text-ink transition hover:bg-ink hover:text-zap"
+        >
+          {project.link.label} ↗
+        </a>
+      )}
 
       {/* Expanded body on hover */}
       <motion.div

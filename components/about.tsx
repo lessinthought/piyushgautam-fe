@@ -17,7 +17,7 @@ export function About() {
     <section id="about" className="relative w-full border-b-2 border-ink bg-bone">
       <div className="border-b-2 border-ink bg-coral py-2 text-bone">
         <Marquee
-          items={["ABOUT", "WHO IS THIS GUY", "PIYUSH GAUTAM", "BENGALURU", "IIT KGP", "AVAILABLE"]}
+          items={["ABOUT", "PIYUSH GAUTAM", "BUILDING CERNIS", "BENGALURU", "IIT KGP", "AVAILABLE"]}
           size="sm"
           reverse
         />
@@ -149,7 +149,8 @@ export function About() {
               &ldquo;
             </span>
             <p className="font-display text-2xl uppercase leading-tight md:text-4xl">
-              Boring backends. Weird AI. Real-time pixels. <span className="text-coral">In that order — sometimes.</span>
+              If I can&apos;t explain the layer below,{" "}
+              <span className="text-coral">I don&apos;t understand the one I&apos;m in.</span>
             </p>
           </motion.blockquote>
         </div>

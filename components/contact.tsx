@@ -67,11 +67,18 @@ export function Contact() {
               <span className="text-zap">SHIP.</span>
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed opacity-80 md:text-xl">
-              Looking for someone to architect AI systems, ship fast backends, or build
-              real-time graphics that don&apos;t lag a phone? Open to senior roles in
-              Bengaluru now, and to internships, full-time roles, and consulting in
-              <strong className="text-zap"> New York from later this year</strong> as I
-              start the MSCS program at NYU.
+              Need someone to architect AI systems, ship fast backends, or build real-time
+              graphics that don&apos;t lag a phone? I&apos;m building{" "}
+              <a
+                href={profile.building.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-zap underline underline-offset-4 hover:text-coral"
+              >
+                Cernis ↗
+              </a>{" "}
+              and open to <strong className="text-zap">senior roles and consulting</strong>{" "}
+              out of Bengaluru.
             </p>
           </div>
 
@@ -119,7 +126,12 @@ export function Contact() {
             href={`https://wa.me/${profile.phoneRaw.replace("+", "")}`}
             accent="coral"
           />
-          <Channel label="Now / Soon" value={profile.relocation} href={null} accent="zap" />
+          <Channel
+            label="Building"
+            value={`${profile.building.name} ↗`}
+            href={profile.building.url}
+            accent="zap"
+          />
           <Channel
             label="GitHub"
             value={`@${profile.socials.github.handle}`}
@@ -145,7 +157,7 @@ export function Contact() {
             accent="zap"
           />
           <Channel label="School" value={profile.education} href={null} accent="zap" />
-          <Channel label="Status" value="Open · NYC '26" href={null} accent="coral" />
+          <Channel label="Status" value="Open · Bengaluru" href={null} accent="coral" />
         </div>
 
         {/* Bottom legend */}

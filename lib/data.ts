@@ -3,19 +3,23 @@ export const profile = {
   role: "Senior Software Engineer",
   company: "SigmaRed",
   location: "Bengaluru, India",
-  relocation: "Bengaluru → New York · 2026",
   email: "piyushgautamtg@gmail.com",
   phone: "+91 98201 97246",
   phoneRaw: "+919820197246",
+  building: {
+    name: "Cernis",
+    url: "https://cernis.ai",
+    tagline: "Hiring, off your plate.",
+  },
   socials: {
     github: { handle: "lessinthought", url: "https://github.com/lessinthought" },
     linkedin: { handle: "piyushgautam-tg", url: "https://www.linkedin.com/in/piyushgautam-tg" },
     instagram: { handle: "lessinthought", url: "https://instagram.com/lessinthought" },
     facebook: { handle: "lessinthought", url: "https://facebook.com/lessinthought" },
   },
-  education: "IIT KGP '24 → NYU MSCS '26",
+  education: "IIT KGP '24",
   educationLong:
-    "B.Tech + M.Tech, Industrial & Systems Engineering, IIT Kharagpur (2019–2024). Incoming MSCS, NYU (2026).",
+    "B.Tech + M.Tech, Industrial & Systems Engineering, IIT Kharagpur (2019–2024).",
 };
 
 export type Project = {
@@ -28,14 +32,30 @@ export type Project = {
   stack: string[];
   blurb: string;
   body: string;
+  link?: { label: string; url: string };
   palette: { bg: string; ink: string; accent: string };
   shape: "stack" | "wave" | "grid" | "orbit" | "scan" | "node";
 };
 
 export const projects: Project[] = [
   {
-    id: "wellness",
+    id: "cernis",
     number: "01",
+    title: "Cernis — Hiring, Off Your Plate",
+    type: "Recruiting platform — building now",
+    client: "Cernis · my own",
+    year: "2026",
+    stack: ["React", "Node · Express", "Bolna (voice)", "ElevenLabs", "GCP"],
+    blurb: "Founders don't have a hiring team. Cernis is the hiring team.",
+    body:
+      "Sources candidates from active and passive pools, runs AI assessments, and puts a ranked top-5 shortlist with full reports in front of the founder in 24–72 hours. A human recruiter reviews every ranking before it ships — AI prepares, a human decides. You only pay when you hire.",
+    link: { label: "cernis.ai", url: "https://cernis.ai" },
+    palette: { bg: "#0A0A0A", ink: "#F2EFE6", accent: "#00E0A8" },
+    shape: "node",
+  },
+  {
+    id: "wellness",
+    number: "02",
     title: "Purpose & Wellness Workspace",
     type: "Confidential SaaS — anonymized",
     client: "via SigmaRed (US client)",
@@ -49,7 +69,7 @@ export const projects: Project[] = [
   },
   {
     id: "listings",
-    number: "02",
+    number: "03",
     title: "Listing Story Platform",
     type: "Confidential Real-Estate Tool — anonymized",
     client: "via SigmaRed (US client)",
@@ -63,7 +83,7 @@ export const projects: Project[] = [
   },
   {
     id: "wywa",
-    number: "03",
+    number: "04",
     title: "WYWA — Jira to PR, Autonomously",
     type: "Internal automation pipeline",
     client: "Piramal Capital",
@@ -77,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     id: "avatar",
-    number: "04",
+    number: "05",
     title: "Avatar Ecosystem",
     type: "Real-time 3D avatar platform",
     client: "Flam (Flying Flamingos)",
@@ -91,7 +111,7 @@ export const projects: Project[] = [
   },
   {
     id: "motion",
-    number: "05",
+    number: "06",
     title: "AI Motion Capture",
     type: "2D camera → 3D avatar motion",
     client: "Flam (Flying Flamingos)",
@@ -105,7 +125,7 @@ export const projects: Project[] = [
   },
   {
     id: "cyrapid",
-    number: "06",
+    number: "07",
     title: "Cyrapid — AI Compliance Platform",
     type: "Cyber risk + compliance SaaS",
     client: "SigmaRed",
@@ -120,15 +140,15 @@ export const projects: Project[] = [
 ];
 
 export const aboutBio = [
-  "I started by building a CPU from NAND gates. I'm still chasing the same question: how does the layer below actually work?",
-  "Currently a Senior Software Engineer at SigmaRed. Previously shipped LLM and multi-agent systems at Piramal, real-time 3D avatars and AI motion capture at Flam, and a Vuforia-style cloud image-recognition stack before that.",
-  "Incoming MSCS at NYU later this year — relocating to New York. Drawn to systems, compilers, graphics, and the weird seams where machine learning meets production engineering.",
-  "I like systems that survive contact with production: secure, observable, fast. I like graphics that survive contact with a phone: small, beautiful, real-time. And I read papers on the train.",
+  "I built a CPU out of NAND gates once, and I've been working my way up the stack ever since.",
+  "Right now I'm building Cernis, a hiring platform that takes the funnel off founders' plates: source, assess, shortlist, done. Day job is Senior Software Engineer at SigmaRed.",
+  "Before that: LLM and multi-agent systems at Piramal, real-time 3D avatars and AI motion capture at Flam, and a Vuforia-style cloud image-recognition stack before that.",
+  "I care about the parts that are easy to skip — auth that holds, logs you can read at 2am, and frames that land on a mid-range phone. Systems, compilers, and graphics are the things I read about for fun.",
 ];
 
 export const aboutFacts = [
-  { label: "Now", value: "Senior SWE @ SigmaRed" },
-  { label: "Based", value: "Bengaluru → NYC '26" },
-  { label: "School", value: "IIT KGP '24 · NYU '26" },
+  { label: "Building", value: "Cernis" },
+  { label: "Day job", value: "Senior SWE @ SigmaRed" },
+  { label: "Based", value: "Bengaluru, India" },
   { label: "Stack", value: "TS · Python · Three.js · AWS" },
 ];
