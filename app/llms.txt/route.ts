@@ -21,6 +21,7 @@ export function GET() {
     "- Previously: SigmaRed, Piramal Capital, Flam (Flying Flamingos)",
     `- Focus: ${expertise.join(", ")}`,
     "- Availability: building Cernis full time; open to consulting and select senior roles",
+    `- Book a call: ${profile.booking.url}`,
     `- Contact: ${profile.email}`,
     `- GitHub: ${profile.socials.github.url}`,
     `- LinkedIn: ${profile.socials.linkedin.url}`,

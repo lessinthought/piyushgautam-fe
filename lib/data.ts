@@ -4,8 +4,10 @@ export const profile = {
   company: "Cernis",
   location: "Bengaluru, India",
   email: "piyushgautamtg@gmail.com",
-  phone: "+91 98201 97246",
-  phoneRaw: "+919820197246",
+  booking: {
+    label: "Book a 15-minute call",
+    url: "https://cal.com/piyush-gautam-qfft8t/15min",
+  },
   building: {
     name: "Cernis",
     url: "https://cernis.ai",
@@ -181,36 +183,50 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How can I contact Piyush Gautam?",
-    a: `Email ${profile.email}, or reach him on LinkedIn at linkedin.com/in/${profile.socials.linkedin.handle} or GitHub at github.com/${profile.socials.github.handle}.`,
+    a: `Book a 15-minute call at ${profile.booking.url.replace("https://", "")}, email ${profile.email}, or reach him on LinkedIn at linkedin.com/in/${profile.socials.linkedin.handle} or GitHub at github.com/${profile.socials.github.handle}.`,
   },
 ];
 
-export const experience: { company: string; role: string; url?: string; current?: boolean; summary: string }[] = [
+/**
+ * The abstraction layers Piyush has shipped at, bottom (0) to top.
+ * Every line restates something from the bio or a project above.
+ */
+export const layers: { level: number; name: string; built: string; where: string }[] = [
   {
-    company: "Cernis",
-    role: "Founder & Engineer",
-    url: "https://cernis.ai",
-    current: true,
-    summary:
-      "Building a hiring platform that sources candidates, runs AI assessments, and hands founders a human-reviewed shortlist in 24–72 hours.",
+    level: 5,
+    name: "Product",
+    built: "A hiring platform that hands founders a human-reviewed top-5 shortlist in 24–72 hours.",
+    where: "Cernis",
   },
   {
-    company: "SigmaRed",
-    role: "AI compliance tooling",
-    summary:
-      "Built Cyrapid, an AI-driven ISO 27001 / NIS2 assessment platform with human-in-the-loop review, plus confidential SaaS products for US clients.",
+    level: 4,
+    name: "Agents & LLM workflows",
+    built: "A Jira-ticket-to-pull-request pipeline on n8n and the Claude CLI. AI-written ISO 27001 / NIS2 assessments with human review.",
+    where: "Piramal · SigmaRed",
   },
   {
-    company: "Piramal Capital",
-    role: "LLM and multi-agent systems",
-    summary:
-      "Architected WYWA, a pipeline that takes a Jira ticket to a tested pull request using n8n and the Claude CLI in sandboxed worktrees.",
+    level: 3,
+    name: "Backends & data",
+    built: "Auth, module engines and assignment flows for SaaS products. FastAPI services and a Prisma schema for audit history.",
+    where: "SigmaRed",
   },
   {
-    company: "Flam (Flying Flamingos)",
-    role: "Real-time 3D and AI motion capture",
-    summary:
-      "Replaced a Unity + iframe proof of concept with a browser-native Three.js avatar platform, and built a webcam-to-3D-avatar motion pipeline on MediaPipe.",
+    level: 2,
+    name: "Real-time graphics",
+    built: "A browser-native Three.js avatar platform with shape morphs, cloth swapping and AI-generated textures.",
+    where: "Flam",
+  },
+  {
+    level: 1,
+    name: "Vision & motion",
+    built: "Webcam to 3D avatar with MediaPipe Pose and quaternion smoothing. A Vuforia-style cloud image-recognition stack.",
+    where: "Flam and earlier",
+  },
+  {
+    level: 0,
+    name: "Logic",
+    built: "A CPU, built up from NAND gates.",
+    where: "Where it started",
   },
 ];
 

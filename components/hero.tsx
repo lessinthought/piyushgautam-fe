@@ -1,61 +1,47 @@
-import Image from "next/image";
-import { aboutFacts, profile } from "@/lib/data";
+import { profile } from "@/lib/data";
+import { NandGate } from "./nand-gate";
 
 export function Hero() {
   return (
-    <section id="home" className="wrap pb-16 pt-14 sm:pb-24 sm:pt-24">
-      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1fr_220px] md:gap-16">
-        <div>
-          <p className="eyebrow">
-            {profile.role} · {profile.company} · {profile.location}
+    <section id="home" className="dotted border-b border-line">
+      <div className="wrap grid grid-cols-1 items-end gap-10 pb-14 pt-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_380px] lg:gap-14">
+        <div className="min-w-0">
+          <p className="label">
+            {profile.role}, {profile.company} · {profile.location}
           </p>
-          <h1 className="mt-6 font-serif text-[2.75rem] leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
-            Piyush Gautam builds AI systems, from first principles{" "}
-            <em className="text-accent">to production.</em>
+          <h1 className="mt-6">
+            <span className="display block text-[clamp(3.25rem,10.5vw,8.25rem)] leading-[0.9]">
+              Piyush
+              <br />
+              Gautam
+            </span>
+            <span className="mt-6 block max-w-xl text-2xl font-medium leading-snug sm:text-3xl">
+              builds AI systems, and understands them{" "}
+              <span className="text-accent">down to the logic gate.</span>
+            </span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            I&apos;m the founder of{" "}
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            Founder of{" "}
             <a href={profile.building.url} target="_blank" rel="noreferrer" className="link text-ink">
               Cernis
             </a>
-            , a hiring platform that takes the funnel off founders&apos; plates. Before that I
-            built AI compliance tooling at SigmaRed, multi-agent systems at Piramal, and
-            real-time 3D at Flam.
+            , a hiring platform for founders. Before that: AI compliance tooling at SigmaRed,
+            multi-agent systems at Piramal, real-time 3D at Flam.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-opacity hover:opacity-85"
-            >
-              Get in touch
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={profile.booking.url} target="_blank" rel="noreferrer" className="btn">
+              {profile.booking.label} <span aria-hidden>→</span>
             </a>
-            <a href="#work" className="link inline-flex min-h-11 items-center text-sm font-medium">
-              See selected work ↓
+            <a href="#work" className="btn-quiet">
+              Read the case studies
             </a>
           </div>
         </div>
 
-        <div className="order-first md:order-none">
-          <Image
-            src="/avatar.jpg"
-            alt="Portrait of Piyush Gautam"
-            width={440}
-            height={440}
-            priority
-            sizes="(max-width: 768px) 112px, 220px"
-            className="h-28 w-28 rounded-full border border-line object-cover md:h-auto md:w-full md:rounded-2xl"
-          />
+        <div className="w-full max-w-[420px] lg:max-w-none">
+          <NandGate />
         </div>
       </div>
-
-      <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:grid-cols-4">
-        {aboutFacts.map((f) => (
-          <div key={f.label}>
-            <dt className="eyebrow">{f.label}</dt>
-            <dd className="mt-2 text-[15px] leading-snug">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

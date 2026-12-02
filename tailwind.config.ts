@@ -10,19 +10,20 @@ const config: Config = {
     extend: {
       colors: {
         paper: "var(--paper)",
-        surface: "var(--surface)",
+        panel: "var(--panel)",
         ink: "var(--ink)",
         muted: "var(--muted)",
         line: "var(--line)",
         accent: "var(--accent)",
+        "accent-ink": "var(--accent-ink)",
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        page: "1080px",
+        page: "1180px",
       },
     },
   },

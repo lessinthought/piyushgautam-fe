@@ -2,31 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Layout concept: an engineering datasheet. Square edges, a dotted schematic
+   ground, tables where the content is tabular, one signal-blue accent that
+   means "logic high". */
 :root {
-  --paper: #faf9f6;
-  --surface: #f2f0ea;
-  --ink: #17181c;
-  --muted: #5d616b;
-  --line: #dfdcd3;
-  --accent: #0b6b4f;
+  --paper: #f3f5f8;
+  --panel: #ffffff;
+  --ink: #0c1120;
+  --muted: #55607a;
+  --line: #d3d9e4;
+  --accent: #2440f0;
+  --accent-ink: #ffffff;
+  --dot: #c3cad8;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1012;
-    --surface: #17191c;
-    --ink: #ecebe6;
-    --muted: #9da0a8;
-    --line: #2a2c31;
-    --accent: #6fd6ae;
+    --paper: #090d18;
+    --panel: #10162a;
+    --ink: #e9edf7;
+    --muted: #98a3bd;
+    --line: #232c45;
+    --accent: #92a2ff;
+    --accent-ink: #090d18;
+    --dot: #1f2840;
     color-scheme: dark;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 84px;
   background: var(--paper);
   -webkit-text-size-adjust: 100%;
 }
@@ -42,31 +49,56 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @layer components {
   .wrap {
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  .display {
+    font-family: var(--font-display), "Arial Narrow", sans-serif;
+    font-stretch: 114%;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
   }
   .link {
     @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
   .section {
-    @apply border-t border-line py-16 sm:py-24;
+    @apply py-16 sm:py-24;
   }
-  .section-grid {
-    @apply grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr] md:gap-12;
+  .section-head {
+    @apply mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-ink pb-4 sm:mb-10;
   }
+  .section-title {
+    @apply display text-4xl sm:text-5xl;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center gap-2 border border-ink bg-ink px-5 text-sm font-medium text-paper transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-12 items-center gap-2 border border-line bg-panel px-5 text-sm font-medium transition-colors hover:border-ink;
+  }
+  .chip {
+    @apply border border-line px-2 py-1 font-mono text-[11px] text-muted;
+  }
+}
+
+/* Schematic paper: a dot every 22px */
+.dotted {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
 details > summary {

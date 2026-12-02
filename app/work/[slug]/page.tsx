@@ -83,14 +83,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </ol>
           </nav>
 
-          <p className="eyebrow mt-10">{project.type}</p>
-          <h1 className="mt-4 max-w-4xl font-serif text-[2.75rem] leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+          <p className="label mt-10">{project.type}</p>
+          <h1 className="display mt-4 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">
             {project.title}
           </h1>
 
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[1fr_260px] md:gap-16">
             <div className="max-w-2xl">
-              <p className="font-serif text-2xl leading-snug sm:text-3xl">{project.blurb}</p>
+              <p className="text-2xl font-medium leading-snug sm:text-3xl">{project.blurb}</p>
               <p className="mt-6 text-lg leading-relaxed text-muted">{project.body}</p>
 
               <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -99,14 +99,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                     href={project.link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+                    className="btn"
                   >
                     Visit {project.link.label} ↗
                   </a>
                 )}
                 <a
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
-                  className="link inline-flex min-h-11 items-center text-sm font-medium"
+                  className="btn-quiet"
                 >
                   Ask me about this project →
                 </a>
@@ -114,19 +114,19 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             </div>
 
             <aside>
-              <dl className="border-b border-line">
+              <dl className="border border-line bg-panel px-4">
                 {facts.map((f) => (
-                  <div key={f.k} className="border-t border-line py-4">
-                    <dt className="eyebrow">{f.k}</dt>
+                  <div key={f.k} className="border-b border-line py-4">
+                    <dt className="label">{f.k}</dt>
                     <dd className="mt-1.5 text-[15px] leading-snug">{f.v}</dd>
                   </div>
                 ))}
-                <div className="border-t border-line py-4">
-                  <dt className="eyebrow">Stack</dt>
+                <div className="py-4">
+                  <dt className="label">Stack</dt>
                   <dd className="mt-3">
                     <ul className="flex flex-wrap gap-2">
                       {project.stack.map((s) => (
-                        <li key={s} className="rounded-full border border-line px-3 py-1 text-sm text-muted">
+                        <li key={s} className="chip">
                           {s}
                         </li>
                       ))}
@@ -142,14 +142,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             className="mt-20 grid grid-cols-1 gap-x-8 border-t border-line sm:grid-cols-2"
           >
             <Link href={`/work/${prev.id}/`} className="group block border-b border-line py-6 sm:border-b-0">
-              <div className="eyebrow">← Previous</div>
-              <div className="mt-2 font-serif text-2xl leading-tight transition-colors group-hover:text-accent">
+              <div className="label">← Previous</div>
+              <div className="display mt-2 text-2xl transition-colors group-hover:text-accent">
                 {prev.title}
               </div>
             </Link>
             <Link href={`/work/${next.id}/`} className="group block py-6 sm:text-right">
-              <div className="eyebrow">Next →</div>
-              <div className="mt-2 font-serif text-2xl leading-tight transition-colors group-hover:text-accent">
+              <div className="label">Next →</div>
+              <div className="display mt-2 text-2xl transition-colors group-hover:text-accent">
                 {next.title}
               </div>
             </Link>
