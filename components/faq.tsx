@@ -1,4 +1,5 @@
 import { faqs } from "@/lib/data";
+import { AskAi } from "./ask-ai";
 
 /**
  * Server-rendered Q&A. Native <details> keeps every answer in the HTML for
@@ -14,6 +15,8 @@ export function Faq() {
             What people usually ask before they write.
           </p>
         </div>
+
+        <AskAi />
 
         <ul className="gap-x-10 md:columns-2">
           {faqs.map((f, i) => (
