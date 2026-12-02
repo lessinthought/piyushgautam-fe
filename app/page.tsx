@@ -1,4 +1,5 @@
 import { About } from "@/components/about";
+import { CalEmbed } from "@/components/cal-embed";
 import { Contact } from "@/components/contact";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
@@ -23,6 +24,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <CalEmbed />
     </>
   );
 }

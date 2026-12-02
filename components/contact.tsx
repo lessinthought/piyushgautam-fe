@@ -1,4 +1,5 @@
 import { profile } from "@/lib/data";
+import { BookButton } from "./book-button";
 
 export function Contact() {
   const channels = [
@@ -20,14 +21,9 @@ export function Contact() {
           Bengaluru.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <a
-            href={profile.booking.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 bg-paper px-5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-ink"
-          >
+          <BookButton className="inline-flex min-h-12 items-center gap-2 bg-paper px-5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-ink">
             {profile.booking.label} <span aria-hidden>→</span>
-          </a>
+          </BookButton>
           <a
             href={`mailto:${profile.email}`}
             className="inline-block break-all border-b border-paper/40 py-2 font-mono text-base transition-colors hover:border-paper sm:text-lg"

@@ -1,4 +1,5 @@
 import { profile } from "@/lib/data";
+import { BookButton } from "./book-button";
 import { NandGate } from "./nand-gate";
 
 export function Hero() {
@@ -29,9 +30,9 @@ export function Hero() {
             multi-agent systems at Piramal, real-time 3D at Flam.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={profile.booking.url} target="_blank" rel="noreferrer" className="btn">
+            <BookButton className="btn">
               {profile.booking.label} <span aria-hidden>→</span>
-            </a>
+            </BookButton>
             <a href="#work" className="btn-quiet">
               Read the case studies
             </a>
