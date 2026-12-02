@@ -8,6 +8,7 @@ const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -83,7 +84,7 @@ export function Nav() {
       </div>
 
       {open && (
-        <ul className="grid grid-cols-2 gap-2 border-t-2 border-ink bg-bone p-3 md:hidden">
+        <ul className="grid grid-cols-2 gap-2 border-t-2 border-ink bg-bone p-3 md:hidden [&>li:last-child:nth-child(odd)]:col-span-2">
           {links.map((l) => (
             <li key={l.id}>
               <a

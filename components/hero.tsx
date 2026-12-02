@@ -108,6 +108,9 @@ export function Hero() {
         {/* Headline + photo block */}
         <div className="grid grid-cols-12 items-start gap-6 md:gap-8">
           <h1 className="col-span-12 font-display uppercase leading-[0.85] lg:col-span-8">
+            <span className="sr-only">
+              Piyush Gautam — founder and AI engineer in Bengaluru, building Cernis.{" "}
+            </span>
             <span className="block text-7xl md:text-8xl lg:text-9xl">
               {HEADLINE_TOP.map((word, i) => (
                 <span

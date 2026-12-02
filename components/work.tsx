@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
 import { projects, type Project } from "@/lib/data";
 import { ProjectMockup } from "./project-mockup";
@@ -73,7 +74,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       <div className="mt-5 flex items-baseline justify-between gap-2">
         <h3 className="font-display text-3xl uppercase leading-tight md:text-4xl">
-          {project.title}
+          <Link href={`/work/${project.id}/`} className="hover:text-coral">
+            {project.title}
+          </Link>
         </h3>
         <span className="font-mono text-[10px] uppercase opacity-60 md:text-xs">↗</span>
       </div>
@@ -93,17 +96,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         ))}
       </div>
 
-      {project.link && (
-        <a
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link
+          href={`/work/${project.id}/`}
+          aria-label={`Read the case study: ${project.title}`}
+          className="inline-flex cursor-pointer items-center brut-border bg-ink px-3 py-2 font-mono text-[11px] uppercase tracking-tight text-zap transition hover:bg-coral hover:text-ink"
+        >
+          Case study →
+        </Link>
+        {project.link && (
+          <a
           href={project.link.url}
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="mt-4 inline-block cursor-pointer brut-border bg-zap px-3 py-2 font-mono text-[11px] uppercase tracking-tight text-ink transition hover:bg-ink hover:text-zap"
+          className="inline-flex cursor-pointer items-center brut-border bg-zap px-3 py-2 font-mono text-[11px] uppercase tracking-tight text-ink transition hover:bg-ink hover:text-zap"
         >
           {project.link.label} ↗
         </a>
-      )}
+        )}
+      </div>
 
       {/* Expanded body on hover */}
       <motion.div

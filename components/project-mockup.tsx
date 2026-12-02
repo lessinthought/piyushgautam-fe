@@ -33,7 +33,7 @@ export function ProjectMockup({ project }: { project: Project }) {
         {shape === "grid" && <GridShape palette={palette} />}
         {shape === "orbit" && <OrbitShape palette={palette} />}
         {shape === "scan" && <ScanShape palette={palette} />}
-        {shape === "node" && <NodeShape palette={palette} />}
+        {shape === "node" && <NodeShape palette={palette} variant={project.id} />}
       </div>
     </div>
   );
@@ -231,15 +231,30 @@ function ScanShape({ palette }: P) {
   );
 }
 
-function NodeShape({ palette }: P) {
-  const nodes = [
-    { x: 12, y: 20, label: "JIRA" },
-    { x: 50, y: 20, label: "n8n" },
-    { x: 88, y: 20, label: "CLAUDE" },
-    { x: 12, y: 70, label: "REPO" },
-    { x: 50, y: 70, label: "TESTS" },
-    { x: 88, y: 70, label: "PR ✓" },
-  ];
+const NODE_FLOWS: Record<string, { labels: string[]; caption: string }> = {
+  cernis: {
+    labels: ["SOURCE", "ASSESS", "RANK", "REVIEW", "SHORTLIST", "HIRE ✓"],
+    caption: "cernis · 24–72h",
+  },
+  wywa: {
+    labels: ["JIRA", "n8n", "CLAUDE", "REPO", "TESTS", "PR ✓"],
+    caption: "wywa · auto",
+  },
+};
+
+// Labels fill the slots in reading order: top row, then bottom row.
+const NODE_SLOTS = [
+  { x: 12, y: 20 },
+  { x: 50, y: 20 },
+  { x: 88, y: 20 },
+  { x: 12, y: 70 },
+  { x: 50, y: 70 },
+  { x: 88, y: 70 },
+];
+
+function NodeShape({ palette, variant }: P & { variant: string }) {
+  const flow = NODE_FLOWS[variant] ?? NODE_FLOWS.wywa;
+  const nodes = NODE_SLOTS.map((slot, i) => ({ ...slot, label: flow.labels[i] }));
   return (
     <div className="relative h-full">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
@@ -278,7 +293,7 @@ function NodeShape({ palette }: P) {
         className="absolute bottom-2 right-2 font-mono text-[10px] uppercase"
         style={{ color: palette.accent, opacity: 0.7 }}
       >
-        wywa · auto
+        {flow.caption}
       </div>
     </div>
   );

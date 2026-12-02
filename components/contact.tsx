@@ -60,7 +60,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1600px] px-4 py-16 md:px-8 md:py-24">
         <div className="grid grid-cols-12 gap-6 md:gap-10">
           <div className="col-span-12 md:col-span-7">
-            <div className="font-mono text-xs uppercase opacity-60">§ 03 — Contact</div>
+            <div className="font-mono text-xs uppercase opacity-60">§ 04 — Contact</div>
             <h2 className="mt-3 font-display uppercase text-7xl md:text-9xl lg:text-10xl">
               LET&apos;S
               <br />

@@ -152,3 +152,51 @@ export const aboutFacts = [
   { label: "Based", value: "Bengaluru, India" },
   { label: "Stack", value: "TS · Python · Three.js · AWS" },
 ];
+
+export const expertise = [
+  "AI agents",
+  "Multi-agent systems",
+  "LLM workflows",
+  "Backend engineering",
+  "Real-time 3D graphics",
+  "Three.js",
+  "TypeScript",
+  "Python",
+  "Next.js",
+  "AWS",
+];
+
+/**
+ * Plain-language Q&A. Rendered on the page and emitted as FAQPage structured
+ * data so search engines and AI assistants can quote direct answers.
+ */
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: "Who is Piyush Gautam?",
+    a: "Piyush Gautam is a founder and software engineer based in Bengaluru, India. He is building Cernis, a hiring platform for founders, and previously worked at SigmaRed, Piramal Capital, and Flam. He graduated from IIT Kharagpur in 2024 with a B.Tech + M.Tech in Industrial & Systems Engineering.",
+  },
+  {
+    q: "What does Piyush Gautam work on?",
+    a: "AI agents, multi-agent systems and LLM workflows, the backends behind them, and real-time 3D graphics in the browser. His usual stack is TypeScript, Python, Next.js, Three.js, and AWS.",
+  },
+  {
+    q: "What is Cernis?",
+    a: "Cernis (cernis.ai) is the hiring platform Piyush is building full time. It sources candidates from active and passive pools, runs AI assessments, and gives a founder a ranked top-5 shortlist with full reports in 24–72 hours. A human recruiter reviews every ranking before it ships, and you only pay when you hire.",
+  },
+  {
+    q: "What has Piyush Gautam built?",
+    a: "Cernis; WYWA, an n8n + Claude CLI pipeline at Piramal Capital that turns a Jira ticket into a tested pull request; Cyrapid, an AI-driven ISO 27001 / NIS2 compliance platform at SigmaRed; and at Flam, a browser-native 3D avatar ecosystem and a webcam-to-3D-avatar motion capture pipeline built on MediaPipe.",
+  },
+  {
+    q: "Where has Piyush Gautam worked?",
+    a: "He is the founder of Cernis. Before that he built AI compliance tooling at SigmaRed, LLM and multi-agent systems at Piramal Capital, and real-time 3D avatars and AI motion capture at Flam (Flying Flamingos).",
+  },
+  {
+    q: "Is Piyush Gautam available for hire or consulting?",
+    a: "He is building Cernis full time and is open to consulting and select senior AI and software engineering roles, working out of Bengaluru (IST).",
+  },
+  {
+    q: "How can I contact Piyush Gautam?",
+    a: `Email ${profile.email}, or reach him on LinkedIn at linkedin.com/in/${profile.socials.linkedin.handle} or GitHub at github.com/${profile.socials.github.handle}.`,
+  },
+];

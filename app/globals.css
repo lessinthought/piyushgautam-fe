@@ -150,3 +150,8 @@ body {
     min-height: 44px;
   }
 }
+
+/* Non-animated hard shadow (open FAQ items) */
+.faq-item[open] {
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
