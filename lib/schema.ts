@@ -23,6 +23,7 @@ const person = {
     name: profile.building.name,
     url: profile.building.url,
   },
+  knowsLanguage: ["en", "hi", "de"],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Indian Institute of Technology Kharagpur",
@@ -103,7 +104,7 @@ export const projectSchema = (p: Project) => ({
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/#work") },
+        { "@type": "ListItem", position: 2, name: "Index", item: absoluteUrl("/#index") },
         { "@type": "ListItem", position: 3, name: p.title, item: absoluteUrl(`/work/${p.id}/`) },
       ],
     },

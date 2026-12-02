@@ -17,33 +17,22 @@ const assistants = [
 
 export function AskAi() {
   return (
-    <div className="mb-10 border border-ink bg-panel">
-      <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0">
-          <p className="label">Ask an assistant instead</p>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-            Opens a new chat with a question about this site already typed in.
-          </p>
-        </div>
-        <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          {assistants.map((a) => (
-            <li key={a.name}>
-              <a
-                href={a.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Ask ${a.name} about ${profile.name}`}
-                className="flex min-h-11 items-center justify-center gap-2.5 border border-line px-4 text-sm font-medium transition-colors hover:border-ink"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4 flex-shrink-0" fill="currentColor" aria-hidden>
-                  <path d={a.icon} />
-                </svg>
-                {a.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="ask" data-rv>
+      <p className="mono">Or ask a machine</p>
+      <p className="body dim">Opens a new chat with a question about this site already typed in.</p>
+      <ul>
+        {assistants.map((a) => (
+          <li key={a.name}>
+            <a href={a.href} target="_blank" rel="noreferrer" aria-label={`Ask ${a.name} about ${profile.name}`} className="ask-btn mono">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d={a.icon} />
+              </svg>
+              {a.name}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

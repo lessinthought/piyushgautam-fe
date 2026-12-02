@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { BookButton } from "@/components/book-button";
 import { profile, projects } from "@/lib/data";
 import { projectSchema } from "@/lib/schema";
 
@@ -52,111 +51,98 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const project = projects[index];
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  const [name, ...rest] = project.title.split(" — ");
+  const subtitle = rest.join(" — ");
 
   const facts = [
     { k: "For", v: project.client },
     { k: "Year", v: project.year },
+    { k: "Kind", v: project.type },
     { k: "Built by", v: profile.name },
   ];
 
   return (
     <>
       <JsonLd data={projectSchema(project)} />
-      <SiteHeader />
-      <main id="main">
-        <article className="wrap pb-16 pt-10 sm:pb-24 sm:pt-16">
-          <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li>
-                <Link href="/" className="link inline-block py-2">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li>
-                <Link href="/#work" className="link inline-block py-2">
-                  Work
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li aria-current="page">{project.number}</li>
-            </ol>
+      <main id="main" className="case">
+        <section
+          className="case-hero"
+          data-field={`glyph:${project.number}`}
+          data-label={`${project.number} ${project.short}`}
+          data-fx="0.76" data-fy="0.4" data-fs="0.27"
+          data-mx="0.5" data-my="0.22" data-ms="0.12" data-mflow=""
+        >
+          <nav className="mono case-crumb" aria-label="Breadcrumb">
+            <Link className="link" href="/">Home</Link>
+            <span className="dim"> / </span>
+            <Link className="link" href="/#index">Index</Link>
+            <span className="dim"> / </span>
+            <span aria-current="page">{project.short}</span>
           </nav>
-
-          <p className="label mt-10">{project.type}</p>
-          <h1 className="display mt-4 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">
-            {project.title}
-          </h1>
-
-          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[1fr_260px] md:gap-16">
-            <div className="max-w-2xl">
-              <p className="text-2xl font-medium leading-snug sm:text-3xl">{project.blurb}</p>
-              <p className="mt-6 text-lg leading-relaxed text-muted">{project.body}</p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-                {project.link && (
-                  <a
-                    href={project.link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                  >
-                    Visit {project.link.label} ↗
-                  </a>
-                )}
-                <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
-                  className="btn-quiet"
-                >
-                  Ask me about this project →
-                </a>
-              </div>
-            </div>
-
-            <aside>
-              <dl className="border border-line bg-panel px-4">
-                {facts.map((f) => (
-                  <div key={f.k} className="border-b border-line py-4">
-                    <dt className="label">{f.k}</dt>
-                    <dd className="mt-1.5 text-[15px] leading-snug">{f.v}</dd>
-                  </div>
-                ))}
-                <div className="py-4">
-                  <dt className="label">Stack</dt>
-                  <dd className="mt-3">
-                    <ul className="flex flex-wrap gap-2">
-                      {project.stack.map((s) => (
-                        <li key={s} className="chip">
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              </dl>
-            </aside>
+          <div className="case-title">
+            <p className="mono dim" data-rv>Case {project.number} of {String(projects.length).padStart(2, "0")}</p>
+            <h1 className="h-xxl">
+              <span className="line"><span data-rv="up">{name}</span></span>
+              {subtitle ? <span className="sr-only"> — {subtitle}</span> : null}
+            </h1>
+            {subtitle ? <p className="lead dim case-sub" data-rv style={{ "--d": "80ms" } as React.CSSProperties}>{subtitle}</p> : null}
           </div>
+          <dl className="case-facts mono" data-rv style={{ "--d": "140ms" } as React.CSSProperties}>
+            {facts.map((f) => (
+              <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
+            ))}
+          </dl>
+        </section>
 
-          <nav
-            aria-label="More work"
-            className="mt-20 grid grid-cols-1 gap-x-8 border-t border-line sm:grid-cols-2"
-          >
-            <Link href={`/work/${prev.id}/`} className="group block border-b border-line py-6 sm:border-b-0">
-              <div className="label">← Previous</div>
-              <div className="display mt-2 text-2xl transition-colors group-hover:text-accent">
-                {prev.title}
-              </div>
-            </Link>
-            <Link href={`/work/${next.id}/`} className="group block py-6 sm:text-right">
-              <div className="label">Next →</div>
-              <div className="display mt-2 text-2xl transition-colors group-hover:text-accent">
-                {next.title}
-              </div>
-            </Link>
-          </nav>
-        </article>
+        <section className="sec case-body" data-field="trace" data-label={`${project.number} ${project.short}`} data-fx="0.5" data-fy="0.915" data-fs="0.5" data-mx="0.5" data-my="0.9" data-ms="0.22">
+          <div className="case-grid">
+            <p className="mono case-k">[In one line]</p>
+            <p className="h-lg case-blurb" data-rv>{project.blurb}</p>
+
+            <p className="mono case-k">[What I built]</p>
+            <p className="lead case-text" data-rv>{project.body}</p>
+
+            <p className="mono case-k">[Stack]</p>
+            <ul className="tags mono case-stack" data-rv>
+              {project.stack.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+
+            {project.link ? (
+              <>
+                <p className="mono case-k">[Live]</p>
+                <p data-rv>
+                  <a className="btn" href={project.link.url} target="_blank" rel="noreferrer">
+                    {project.link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              </>
+            ) : null}
+          </div>
+        </section>
+
+        <nav className="sec case-next flip" aria-label="More work" data-field="ring" data-label="More work"
+          data-fx="0.76" data-fy="0.58" data-fs="0.3" data-mx="0.5" data-my="0.5" data-ms="0.2">
+          <Link className="case-jump" href={`/work/${prev.id}/`} data-cursor="Open">
+            <span className="mono dim">← Previous · {prev.number}</span>
+            <span className="h-lg">{prev.short}</span>
+          </Link>
+          <Link className="case-jump is-next" href={`/work/${next.id}/`} data-cursor="Open">
+            <span className="mono dim">Next · {next.number} →</span>
+            <span className="h-lg">{next.short}</span>
+          </Link>
+          <div className="case-cta">
+            <BookButton className="btn btn-lg">
+              {profile.booking.label} <span aria-hidden="true">↗</span>
+            </BookButton>
+            <Link className="link mono" href="/#index">Back to the index</Link>
+          </div>
+          <footer className="foot mono">
+            <span>© 2026 {profile.name}</span>
+            <span className="dim">{profile.role}, {profile.company}</span>
+            <span><a className="link" href={`mailto:${profile.email}`}>Email</a> · <a className="link" href={profile.socials.linkedin.url} target="_blank" rel="noreferrer">LinkedIn</a></span>
+          </footer>
+        </nav>
       </main>
-      <SiteFooter />
     </>
   );
 }

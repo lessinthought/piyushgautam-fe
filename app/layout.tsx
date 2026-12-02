@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Doto, Geist_Mono, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { CalEmbed } from "@/components/cal-embed";
+import { Cursor } from "@/components/cursor";
+import { Field } from "@/components/field";
+import { Hud } from "@/components/hud";
+import { Motion } from "@/components/motion";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const display = Archivo({
+const display = Instrument_Sans({
   subsets: ["latin"],
   weight: "variable",
   axes: ["wdth"],
@@ -11,19 +16,23 @@ const display = Archivo({
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
-  weight: ["400", "500", "600"],
+const dot = Doto({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: "variable",
+  variable: "--font-dot",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  weight: ["400", "500"],
+const mono = Geist_Mono({
   subsets: ["latin"],
+  weight: "variable",
   variable: "--font-mono",
   display: "swap",
 });
+
+// Runs before first paint: marks JS as available (reveals depend on it) and
+// restores the visitor's inverted/normal choice.
+const BOOT = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,11 +49,13 @@ export const metadata: Metadata = {
     "Piyush Gautam",
     "Piyush Gautam portfolio",
     "Piyush Gautam Cernis",
-    "Cernis founder",
+    "Cernis co-founder",
+    "Cernis CTO",
+    "agentic AI engineer",
+    "multi-agent systems",
+    "SDLC automation",
     "AI engineer Bengaluru",
-    "AI agents engineer",
-    "LLM engineer",
-    "full-stack engineer India",
+    "computer vision",
     "Three.js developer",
     "IIT Kharagpur",
   ],
@@ -67,7 +78,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Piyush Gautam — founder & AI engineer in Bengaluru, building Cernis",
+        alt: "Piyush Gautam, co-founder and CTO of Cernis: a portrait drawn in points",
       },
     ],
   },
@@ -94,23 +105,25 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f5f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#090d18" },
-  ],
+  themeColor: "#0a0a0b",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${dot.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
-        >
-          Skip to content
-        </a>
+        <a href="#main" className="skip">Skip to content</a>
+        <div className="guides" aria-hidden="true"><i /><i /><i /><i /><i /></div>
         {children}
+        <Field />
+        <Hud />
+        <Cursor />
+        <Motion />
+        <CalEmbed />
       </body>
     </html>
   );

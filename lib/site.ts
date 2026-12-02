@@ -8,10 +8,10 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Piyush Gautam";
 
-export const SITE_TITLE = "Piyush Gautam — Founder & AI Engineer in Bengaluru";
+export const SITE_TITLE = "Piyush Gautam — Co-founder & CTO of Cernis, AI Engineer";
 
 export const SITE_DESCRIPTION =
-  "Piyush Gautam is a founder and engineer in Bengaluru, India, building Cernis. He works on AI agents, LLM workflows, backends, and real-time 3D graphics. IIT Kharagpur '24; previously SigmaRed, Piramal, and Flam.";
+  "Piyush Gautam is the co-founder and CTO of Cernis, a hiring company for seed to Series A startups, based in Bengaluru. He builds agentic AI and multi-agent systems; earlier, computer vision and real-time 3D at Flam and LLM tooling at Piramal Finance. IIT Kharagpur, 2024.";
 
 export const absoluteUrl = (path = "/") =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

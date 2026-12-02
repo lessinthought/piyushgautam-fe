@@ -1,4 +1,4 @@
-import { aboutBio, expertise, faqs, profile, projects } from "@/lib/data";
+import { aboutBio, experience, expertise, faqs, profile, projects, writing } from "@/lib/data";
 import { SITE_DESCRIPTION, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -18,17 +18,22 @@ export function GET() {
     `- Role: ${profile.role} at ${profile.building.name} (${profile.building.url}) — "${profile.building.tagline}"`,
     `- Location: ${profile.location} (IST)`,
     `- Education: ${profile.educationLong}`,
-    "- Previously: SigmaRed, Piramal Capital, Flam (Flying Flamingos)",
+    "- Previously: Piramal Finance, Flam, Inovoid (co-founder), Stock Register",
     `- Focus: ${expertise.join(", ")}`,
-    "- Availability: building Cernis full time; open to consulting and select senior roles",
+    "- Availability: works on Cernis full time; reachable for hiring help and conversations about agentic AI",
     `- Book a call: ${profile.booking.url}`,
     `- Contact: ${profile.email}`,
     `- GitHub: ${profile.socials.github.url}`,
     `- LinkedIn: ${profile.socials.linkedin.url}`,
+    `- Writing: ${profile.socials.medium.url}`,
     "",
     "## About",
     "",
     ...aboutBio.flatMap((p) => [p, ""]),
+    "## Experience",
+    "",
+    ...experience.map((r) => `- ${r.title}, ${r.org} (${r.period}, ${r.place}). ${r.note}`),
+    "",
     "## Work",
     "",
     ...projects.map(
@@ -36,12 +41,16 @@ export function GET() {
         `- [${p.title}](${absoluteUrl(`/work/${p.id}/`)}): ${p.type}, ${p.client}, ${p.year}. ${p.body} Stack: ${p.stack.join(", ")}.`,
     ),
     "",
+    "## Writing",
+    "",
+    ...writing.map((w) => `- [${w.title}](${w.href}) (Medium, ${w.year})`),
+    "",
     "## FAQ",
     "",
     ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
     "## Pages",
     "",
-    `- [Home](${absoluteUrl("/")}): profile, about, selected work, FAQ, contact`,
+    `- [Home](${absoluteUrl("/")}): profile, experience, selected work, FAQ, contact`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`,
     "",
   ].join("\n");

@@ -9,21 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "var(--paper)",
-        panel: "var(--panel)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
+        bg: "var(--bg)",
+        fg: "var(--fg)",
+        dim: "var(--dim)",
         line: "var(--line)",
-        accent: "var(--accent)",
-        "accent-ink": "var(--accent-ink)",
+        signal: "var(--signal)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-display)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-      },
-      maxWidth: {
-        page: "1180px",
       },
     },
   },

@@ -13,3 +13,6 @@ dist/
 next-env.d.ts
 .claude/
 assets/
+
+# the photo the point portrait is baked from (kept out of the public repo)
+scripts/portrait-source.jpg
