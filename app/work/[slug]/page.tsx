@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { ProjectMockup } from "@/components/project-mockup";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { profile, projects } from "@/lib/data";
 import { projectSchema } from "@/lib/schema";
 
@@ -54,142 +54,109 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const next = projects[(index + 1) % projects.length];
 
   const facts = [
-    { k: "Type", v: project.type },
     { k: "For", v: project.client },
     { k: "Year", v: project.year },
     { k: "Built by", v: profile.name },
   ];
 
   return (
-    <main className="relative min-h-[100svh] bg-bone">
+    <>
       <JsonLd data={projectSchema(project)} />
+      <SiteHeader />
+      <main id="main">
+        <article className="wrap pb-16 pt-10 sm:pb-24 sm:pt-16">
+          <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="link inline-block py-2">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href="/#work" className="link inline-block py-2">
+                  Work
+                </Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page">{project.number}</li>
+            </ol>
+          </nav>
 
-      <header className="border-b-2 border-ink bg-bone">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3 md:px-8">
-          <Link href="/" aria-label="Piyush Gautam — home" className="group flex items-center gap-2 md:gap-3">
-            <Image
-              src="/mark.png"
-              alt=""
-              width={36}
-              height={36}
-              className="brut-border h-8 w-8 transition-transform group-hover:rotate-[-6deg] md:h-9 md:w-9"
-            />
-            <span className="font-display text-xl uppercase tracking-tight md:text-2xl">
-              PIYUSH<span className="text-coral">.</span>GAUTAM
-            </span>
-          </Link>
-          <Link
-            href="/#work"
-            className="flex items-center brut-border bg-ink px-3 py-2 font-mono text-xs uppercase text-zap transition hover:bg-coral hover:text-ink"
-          >
-            ← All work
-          </Link>
-        </div>
-      </header>
+          <p className="eyebrow mt-10">{project.type}</p>
+          <h1 className="mt-4 max-w-4xl font-serif text-[2.75rem] leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+            {project.title}
+          </h1>
 
-      <article className="mx-auto max-w-[1200px] px-4 py-10 md:px-8 md:py-16">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase opacity-70">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href="/" className="inline-flex items-center underline-offset-4 hover:underline">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li>
-              <Link href="/#work" className="inline-flex items-center underline-offset-4 hover:underline">
-                Work
-              </Link>
-            </li>
-            <li aria-hidden>/</li>
-            <li aria-current="page">{project.number}</li>
-          </ol>
-        </nav>
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[1fr_260px] md:gap-16">
+            <div className="max-w-2xl">
+              <p className="font-serif text-2xl leading-snug sm:text-3xl">{project.blurb}</p>
+              <p className="mt-6 text-lg leading-relaxed text-muted">{project.body}</p>
 
-        <div className="mt-6 grid grid-cols-12 gap-6 md:gap-10">
-          <div className="col-span-12 lg:col-span-7">
-            <div className="font-display text-6xl leading-none text-coral md:text-7xl">
-              {project.number}
-            </div>
-            <h1 className="mt-3 font-display uppercase text-7xl md:text-8xl">{project.title}</h1>
-            <p className="mt-6 text-xl leading-relaxed md:text-2xl">{project.blurb}</p>
-            <p className="mt-5 text-lg leading-relaxed opacity-90">{project.body}</p>
-
-            <h2 className="mt-10 border-b-2 border-ink pb-2 font-mono text-xs uppercase">
-              Stack
-            </h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {project.stack.map((s) => (
-                <li
-                  key={s}
-                  className="brut-border bg-bone px-3 py-1.5 font-mono text-xs uppercase tracking-tight"
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              {project.link && (
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                {project.link && (
+                  <a
+                    href={project.link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+                  >
+                    Visit {project.link.label} ↗
+                  </a>
+                )}
                 <a
-                  href={project.link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center brut-border bg-zap px-5 py-3 font-mono text-sm uppercase tracking-tight text-ink brut-shadow hover:bg-ink hover:text-zap"
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
+                  className="link inline-flex min-h-11 items-center text-sm font-medium"
                 >
-                  Visit {project.link.label} ↗
+                  Ask me about this project →
                 </a>
-              )}
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(project.title)}`}
-                className="flex items-center brut-border bg-ink px-5 py-3 font-mono text-sm uppercase tracking-tight text-zap brut-shadow-coral transition hover:bg-coral hover:text-ink"
-              >
-                Ask me about this →
-              </a>
+              </div>
             </div>
+
+            <aside>
+              <dl className="border-b border-line">
+                {facts.map((f) => (
+                  <div key={f.k} className="border-t border-line py-4">
+                    <dt className="eyebrow">{f.k}</dt>
+                    <dd className="mt-1.5 text-[15px] leading-snug">{f.v}</dd>
+                  </div>
+                ))}
+                <div className="border-t border-line py-4">
+                  <dt className="eyebrow">Stack</dt>
+                  <dd className="mt-3">
+                    <ul className="flex flex-wrap gap-2">
+                      {project.stack.map((s) => (
+                        <li key={s} className="rounded-full border border-line px-3 py-1 text-sm text-muted">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
 
-          <aside className="col-span-12 lg:col-span-5">
-            <ProjectMockup project={project} />
-            <dl className="mt-6 grid grid-cols-2 gap-3">
-              {facts.map((f) => (
-                <div key={f.k} className="brut-border bg-bone p-4">
-                  <dt className="font-mono text-[10px] uppercase opacity-60">{f.k}</dt>
-                  <dd className="mt-1 text-sm leading-snug md:text-base">{f.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        </div>
-
-        <nav
-          aria-label="More work"
-          className="mt-14 grid grid-cols-1 gap-3 border-t-2 border-ink pt-6 md:grid-cols-2"
-        >
-          <Link href={`/work/${prev.id}/`} className="block brut-border bg-bone p-4 transition hover:bg-zap">
-            <div className="font-mono text-[10px] uppercase opacity-60">← Previous</div>
-            <div className="mt-1 font-display text-2xl uppercase leading-tight">{prev.title}</div>
-          </Link>
-          <Link
-            href={`/work/${next.id}/`}
-            className="block brut-border bg-bone p-4 transition hover:bg-zap md:text-right"
+          <nav
+            aria-label="More work"
+            className="mt-20 grid grid-cols-1 gap-x-8 border-t border-line sm:grid-cols-2"
           >
-            <div className="font-mono text-[10px] uppercase opacity-60">Next →</div>
-            <div className="mt-1 font-display text-2xl uppercase leading-tight">{next.title}</div>
-          </Link>
-        </nav>
-      </article>
-
-      <footer className="border-t-2 border-ink bg-ink px-4 py-6 font-mono text-xs uppercase text-bone md:px-8">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <span className="opacity-70">
-            © 2026 {profile.name} · {profile.role}, {profile.company}
-          </span>
-          <Link href="/#contact" className="inline-flex items-center text-zap underline-offset-4 hover:underline">
-            Get in touch →
-          </Link>
-        </div>
-      </footer>
-    </main>
+            <Link href={`/work/${prev.id}/`} className="group block border-b border-line py-6 sm:border-b-0">
+              <div className="eyebrow">← Previous</div>
+              <div className="mt-2 font-serif text-2xl leading-tight transition-colors group-hover:text-accent">
+                {prev.title}
+              </div>
+            </Link>
+            <Link href={`/work/${next.id}/`} className="group block py-6 sm:text-right">
+              <div className="eyebrow">Next →</div>
+              <div className="mt-2 font-serif text-2xl leading-tight transition-colors group-hover:text-accent">
+                {next.title}
+              </div>
+            </Link>
+          </nav>
+        </article>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

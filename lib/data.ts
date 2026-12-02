@@ -13,7 +13,7 @@ export const profile = {
   },
   socials: {
     github: { handle: "lessinthought", url: "https://github.com/lessinthought" },
-    linkedin: { handle: "piyushgautam-tg", url: "https://www.linkedin.com/in/piyushgautam-tg" },
+    linkedin: { handle: "piyushgautam", url: "https://www.linkedin.com/in/piyushgautam/" },
     instagram: { handle: "lessinthought", url: "https://instagram.com/lessinthought" },
     facebook: { handle: "lessinthought", url: "https://facebook.com/lessinthought" },
   },
@@ -33,8 +33,6 @@ export type Project = {
   blurb: string;
   body: string;
   link?: { label: string; url: string };
-  palette: { bg: string; ink: string; accent: string };
-  shape: "stack" | "wave" | "grid" | "orbit" | "scan" | "node";
 };
 
 export const projects: Project[] = [
@@ -50,8 +48,6 @@ export const projects: Project[] = [
     body:
       "Sources candidates from active and passive pools, runs AI assessments, and puts a ranked top-5 shortlist with full reports in front of the founder in 24–72 hours. A human recruiter reviews every ranking before it ships — AI prepares, a human decides. You only pay when you hire.",
     link: { label: "cernis.ai", url: "https://cernis.ai" },
-    palette: { bg: "#0A0A0A", ink: "#F2EFE6", accent: "#00E0A8" },
-    shape: "node",
   },
   {
     id: "wellness",
@@ -64,8 +60,6 @@ export const projects: Project[] = [
     blurb: "Step-by-step blueprint flow for personal-growth coaching at scale.",
     body:
       "Multi-step purpose blueprint with 16+ guided modules, video gating, accomplishment tracking, and a workspace UI. Built the auth, the module engine, and the assignment flow that gets users from intake to outcome without a coach in the loop.",
-    palette: { bg: "#1B0F2E", ink: "#F2EFE6", accent: "#A66BFF" },
-    shape: "stack",
   },
   {
     id: "listings",
@@ -78,8 +72,6 @@ export const projects: Project[] = [
     blurb: "Turn agent inputs into buyer-ready home stories that move listings.",
     body:
       "Listing-first marketing tool for realtors: agents enter property facts, the system generates verified buyer-facing stories with renovation timelines, roof age, window vintage. Designed onboarding, agent dashboard, and the story generation UX.",
-    palette: { bg: "#FFEAD2", ink: "#1A0D00", accent: "#FF6A1A" },
-    shape: "wave",
   },
   {
     id: "wywa",
@@ -92,8 +84,6 @@ export const projects: Project[] = [
     blurb: "Assign a ticket to an AI email user. Wake up to a pull request.",
     body:
       "While You Were Away: an n8n pipeline that watches Jira, dispatches the Claude CLI to a sandboxed worktree, runs tests, opens a PR, and transitions the ticket. Architected the trigger system, repo isolation, and the failure-recovery loop.",
-    palette: { bg: "#0A0A0A", ink: "#F0FF00", accent: "#F0FF00" },
-    shape: "node",
   },
   {
     id: "avatar",
@@ -106,8 +96,6 @@ export const projects: Project[] = [
     blurb: "Customizable 3D avatars in the browser with AI-generated cloth textures.",
     body:
       "Designed a Three.js-based avatar pipeline with body and face shape morphs, cloth swapping, and AI-generated textures. Replaced an unstable Unity+iframe POC with a fast, browser-native ecosystem.",
-    palette: { bg: "#00121C", ink: "#E0F7FF", accent: "#00E0FF" },
-    shape: "orbit",
   },
   {
     id: "motion",
@@ -120,8 +108,6 @@ export const projects: Project[] = [
     blurb: "Dance video in. Live 3D avatar performance out. No mocap suit.",
     body:
       "Built a 2D-to-3D motion pipeline using MediaPipe Pose with quaternion smoothing. Drove a rigged Three.js avatar from a webcam stream and pre-recorded dance video.",
-    palette: { bg: "#FF3D2E", ink: "#0A0A0A", accent: "#FFFFFF" },
-    shape: "scan",
   },
   {
     id: "cyrapid",
@@ -134,8 +120,6 @@ export const projects: Project[] = [
     blurb: "AI-driven ISO 27001 / NIS2 assessments with human-in-the-loop review.",
     body:
       "Engineered the assessment workflow: framework selection, policy/workbook ingestion, AI report generation, agent + human review. Wired Azure OpenAI through Vercel AI SDK, designed the Prisma schema for audit history.",
-    palette: { bg: "#F2EFE6", ink: "#0A0A0A", accent: "#2E36FF" },
-    shape: "grid",
   },
 ];
 
@@ -200,3 +184,35 @@ export const faqs: { q: string; a: string }[] = [
     a: `Email ${profile.email}, or reach him on LinkedIn at linkedin.com/in/${profile.socials.linkedin.handle} or GitHub at github.com/${profile.socials.github.handle}.`,
   },
 ];
+
+export const experience: { company: string; role: string; url?: string; current?: boolean; summary: string }[] = [
+  {
+    company: "Cernis",
+    role: "Founder & Engineer",
+    url: "https://cernis.ai",
+    current: true,
+    summary:
+      "Building a hiring platform that sources candidates, runs AI assessments, and hands founders a human-reviewed shortlist in 24–72 hours.",
+  },
+  {
+    company: "SigmaRed",
+    role: "AI compliance tooling",
+    summary:
+      "Built Cyrapid, an AI-driven ISO 27001 / NIS2 assessment platform with human-in-the-loop review, plus confidential SaaS products for US clients.",
+  },
+  {
+    company: "Piramal Capital",
+    role: "LLM and multi-agent systems",
+    summary:
+      "Architected WYWA, a pipeline that takes a Jira ticket to a tested pull request using n8n and the Claude CLI in sandboxed worktrees.",
+  },
+  {
+    company: "Flam (Flying Flamingos)",
+    role: "Real-time 3D and AI motion capture",
+    summary:
+      "Replaced a Unity + iframe proof of concept with a browser-native Three.js avatar platform, and built a webcam-to-3D-avatar motion pipeline on MediaPipe.",
+  },
+];
+
+export const principle =
+  "If I can't explain the layer below, I don't understand the one I'm in.";

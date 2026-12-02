@@ -13,6 +13,11 @@ const person = {
   email: `mailto:${profile.email}`,
   jobTitle: profile.role,
   description: SITE_DESCRIPTION,
+  hasOccupation: {
+    "@type": "Occupation",
+    name: "Software Engineer",
+    skills: expertise.join(", "),
+  },
   worksFor: {
     "@type": "Organization",
     name: profile.building.name,

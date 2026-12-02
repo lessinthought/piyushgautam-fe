@@ -1,50 +1,32 @@
 import { faqs } from "@/lib/data";
 
 /**
- * Server-rendered Q&A. Uses native <details> so every answer is in the HTML
- * for crawlers and AI assistants, and it works without JavaScript.
+ * Server-rendered Q&A. Native <details> keeps every answer in the HTML for
+ * crawlers and AI assistants, and works without JavaScript.
  */
 export function Faq() {
   return (
-    <section id="faq" className="relative w-full border-b-2 border-ink bg-sand">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-6 px-4 py-16 md:gap-8 md:px-8 md:py-24">
-        <div className="col-span-12 lg:col-span-4">
-          <div className="font-mono text-xs uppercase opacity-60">§ 03 — Quick answers</div>
-          <h2 className="mt-2 font-display uppercase text-7xl md:text-8xl">
-            THE SHORT <span className="text-coral">VERSION.</span>
-          </h2>
-          <p className="mt-4 max-w-sm font-mono text-xs uppercase leading-relaxed opacity-70 md:text-sm">
-            Straight answers to what people usually ask before they email.
-          </p>
-        </div>
-
-        <div className="col-span-12 lg:col-span-8">
-          <ul className="flex flex-col gap-3">
-            {faqs.map((f, i) => (
-              <li key={f.q}>
-                <details
-                  className="faq-item group brut-border bg-bone"
-                  {...(i === 0 ? { open: true } : {})}
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 md:p-5 [&::-webkit-details-marker]:hidden">
-                    <h3 className="font-display text-2xl uppercase leading-tight md:text-3xl">
-                      {f.q}
-                    </h3>
-                    <span
-                      aria-hidden
-                      className="flex h-8 w-8 flex-shrink-0 items-center justify-center brut-border bg-zap font-mono text-lg leading-none"
-                    >
-                      <span className="transition-transform group-open:rotate-45">+</span>
-                    </span>
-                  </summary>
-                  <p className="border-t-2 border-dashed border-ink p-4 text-base leading-relaxed md:p-5 md:text-lg">
-                    {f.a}
-                  </p>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section id="faq" className="section">
+      <div className="wrap section-grid">
+        <h2 className="eyebrow">Quick answers</h2>
+        <ul className="max-w-2xl border-b border-line">
+          {faqs.map((f, i) => (
+            <li key={f.q} className="border-t border-line">
+              <details className="group" {...(i === 0 ? { open: true } : {})}>
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5">
+                  <h3 className="text-lg font-medium leading-snug">{f.q}</h3>
+                  <span
+                    aria-hidden
+                    className="flex-shrink-0 font-mono text-xl leading-none text-muted transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-6 pr-10 text-base leading-relaxed text-muted">{f.a}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
