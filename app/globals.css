@@ -17,6 +17,8 @@
   --signal: #ff4a1c;
   --pad: clamp(16px, 2.4vw, 40px);
   --hud: 60px;
+  --hud-bar: 54px;
+  --hud-foot: 46px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   color-scheme: dark;
 }
@@ -146,6 +148,26 @@ main { position: relative; z-index: 1; }
   font-family: var(--font-mono), monospace; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em;
 }
 .det-tag b { font-weight: 600; }
+
+/* Frosted strips behind the top and bottom rows, so text scrolling under
+   them blurs out instead of colliding with the labels. Each takes the colour
+   of the section beneath it (components/hud.tsx sets .is-flip over the light
+   sections), which keeps the difference-blended labels crisp on either ground. */
+.hud-bar {
+  --bar: var(--bg);
+  position: fixed; left: 0; right: 0; z-index: 4; pointer-events: none;
+  background:
+    linear-gradient(rgb(128 128 128 / 0.1), rgb(128 128 128 / 0.1)),
+    color-mix(in srgb, var(--bar) 68%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  transition: background-color 0.3s;
+}
+.hud-bar.is-top { top: 0; height: var(--hud-bar); border-bottom: 1px solid rgb(128 128 128 / 0.22); }
+.hud-bar.is-bottom { bottom: 0; height: var(--hud-foot); border-top: 1px solid rgb(128 128 128 / 0.22); }
+.hud-bar.is-flip { --bar: var(--fg); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hud-bar { background: linear-gradient(rgb(128 128 128 / 0.1), rgb(128 128 128 / 0.1)), color-mix(in srgb, var(--bar) 92%, transparent); }
+}
 
 .hud {
   position: fixed; inset: 0; z-index: 5; pointer-events: none;
@@ -382,7 +404,7 @@ main { position: relative; z-index: 1; }
 
 /* ── small screens ── */
 @media (max-width: 767px) {
-  :root { --hud: 52px; }
+  :root { --hud: 52px; --hud-bar: 50px; }
   .guides i:nth-child(2), .guides i:nth-child(4) { display: none; }
   .hud-clock, .hud-stats, .hud-nav { display: none; }
   .hud-chapter { left: auto; right: var(--pad); top: 20px; }
@@ -446,7 +468,7 @@ main { position: relative; z-index: 1; }
   .case-facts div:nth-child(odd) { padding-left: 0; }
   .case-grid { gap: 1rem; }
   .case-grid > :not(.case-k) { padding-left: 0; margin-bottom: 2rem; }
-  .case-next { display: flex; flex-direction: column; gap: 2.4rem; min-height: 0; }
+  .case-next { display: flex; flex-direction: column; gap: 2.4rem; min-height: 0; padding-top: 46svh; } /* room for the ring above the links */
   .case-jump.is-next { text-align: left; }
   .case-cta { align-items: stretch; }
 }

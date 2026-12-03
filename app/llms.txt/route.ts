@@ -45,7 +45,7 @@ export function GET() {
     "",
     ...writing.map((w) => `- [${w.title}](${w.href}) (Medium, ${w.year})`),
     "",
-    "## FAQ",
+    "## Questions visitors ask (answered by Piyush, in the first person)",
     "",
     ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
     "## Pages",

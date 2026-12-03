@@ -23,7 +23,7 @@ const person = {
     name: profile.building.name,
     url: profile.building.url,
   },
-  knowsLanguage: ["en", "hi", "de"],
+  knowsLanguage: ["en", "hi", "ja"],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Indian Institute of Technology Kharagpur",

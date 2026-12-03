@@ -351,7 +351,7 @@ export const expertise = [
 export const languages = [
   { name: "English", level: "Full professional" },
   { name: "Hindi", level: "Native" },
-  { name: "German", level: "Elementary" },
+  { name: "Japanese", level: "Elementary" },
 ];
 
 export const certifications = [
@@ -362,40 +362,41 @@ export const certifications = [
 ];
 
 /**
- * Plain-language Q&A. Rendered on the page and emitted as FAQPage structured
- * data so search engines and AI assistants can quote direct answers.
+ * The questions a visitor is likely to have that the rest of the site does
+ * not already answer: how it was made, and what working with me looks like.
+ * Rendered on the page, emitted as FAQPage structured data, and in /llms.txt.
  */
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "Who is Piyush Gautam?",
-    a: "Piyush Gautam is the co-founder and CTO of Cernis, a hiring company for seed to Series A startups, based in Bengaluru, India. He is a software engineer who works on agentic AI and multi-agent systems, and previously worked at Piramal Finance and Flam. He holds an Integrated Dual Degree (B.Tech + M.Tech) in Engineering Product Design from IIT Kharagpur (2019–2024).",
+    q: "How is this site built?",
+    a: "Next.js, React and TypeScript, exported as static pages and hosted on Vercel. Everything that moves is one WebGL canvas: 16,000 points (8,000 on a phone), simulated on the CPU and drawn by a single hand-written shader. There is no 3D library behind it. The canvas is blended over the page, so the same points read on the dark sections and the light ones.",
   },
   {
-    q: "What does Piyush Gautam work on?",
-    a: "Agentic AI, multi-agent systems and SDLC automation, the backends behind them, and before that computer vision and real-time 3D graphics in the browser. His usual stack is TypeScript, Python, Next.js, Three.js, Java Spring Boot and AWS.",
+    q: "Is the portrait a real photo?",
+    a: "It started as one. A small Python script cuts me out of a photograph, works out where the light falls, and places 16,000 dots so that their density follows the tone, the way a stipple drawing does. Those are the points you see. As you scroll they are reused for every other figure on the page: the image target, the dancer, the agent graph and the ranked shortlist.",
   },
   {
-    q: "What is Cernis?",
-    a: "Cernis (cernis.ai) does hiring for seed to Series A companies. It sources candidates from active and passive pools, runs AI assessments, and gives a founder a ranked top-5 shortlist with full reports in 24–72 hours. A human recruiter reviews every ranking before it ships, and you only pay when you hire. Piyush leads engineering: the recruiter, client and candidate portals, the AI sourcing and ranking pipeline, and the marketplace.",
+    q: "Why “Noise in. Signal out.”?",
+    a: "Because it is the one description that fits every job I have had. Camera pixels became recognised images, a dance video became an avatar’s motion, a ticket backlog became pull requests, and a pile of CVs became a shortlist. The site makes the same move with points: scattered first, then a figure.",
   },
   {
-    q: "What has Piyush Gautam built?",
-    a: "Cernis; WYWA, an n8n + Claude CLI pipeline at Piramal Finance that turns a Jira ticket into a tested pull request; Cyrapid, an AI-driven ISO 27001 / NIS2 compliance platform; and at Flam, a cloud image-recognition architecture for AR, a browser-native 3D avatar ecosystem, and a motion capture pipeline that turns dance video into 3D avatar motion with MediaPipe.",
+    q: "Did you write all of it by hand?",
+    a: "No. I set the direction and reviewed the result, and an AI coding agent wrote most of the code. It is the same idea as WYWA, the pipeline I built at Piramal Finance that turns a Jira ticket into a tested pull request.",
   },
   {
-    q: "Where has Piyush Gautam worked?",
-    a: "He co-founded Cernis in 2026. Before that he was a Software Engineer at Piramal Finance (2024–2026), an AI intern and a computer vision intern at Flam (2022–2023), a backend intern at Stock Register and Piramal Capital & Housing Finance (2023), and co-founder of Inovoid, a social metaverse for mobile VR (2021–2022). He has also built products with SigmaRed.",
+    q: "Can I read the source?",
+    a: `Yes. The repository is public at github.com/${profile.socials.github.handle}/piyushgautam-fe, including the field engine and the script that bakes the portrait.`,
   },
   {
-    q: "Where did Piyush Gautam study?",
-    a: "IIT Kharagpur, from 2019 to 2024: an Integrated Dual Degree (B.Tech + M.Tech) in Engineering Product Design.",
+    q: "Can Cernis help my company hire?",
+    a: "Probably, if you are somewhere between seed and Series A. That is who Cernis hires for. Book fifteen minutes and you will know by the end of the call whether we are a fit.",
   },
   {
-    q: "Does Piyush Gautam write anywhere?",
-    a: `Yes, on Medium at medium.com/${profile.socials.medium.handle}. A recent essay is "${writing[0].title}".`,
+    q: "Do you take freelance or consulting work?",
+    a: "Not at the moment. Cernis is full time. I am still glad to talk if you are building with agents or setting up hiring for an early team.",
   },
   {
-    q: "How can I contact Piyush Gautam?",
-    a: `Book a 15-minute call at ${profile.booking.url.replace("https://", "")}, email ${profile.email}, or reach him on LinkedIn at linkedin.com/in/${profile.socials.linkedin.handle} or GitHub at github.com/${profile.socials.github.handle}.`,
+    q: "What is the fastest way to reach you?",
+    a: `Book a call at ${profile.booking.url.replace("https://", "")}. It goes straight into my calendar. Email works too: ${profile.email}.`,
   },
 ];

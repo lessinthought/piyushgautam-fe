@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
 
         <nav className="sec case-next flip" aria-label="More work" data-field="ring" data-label="More work"
-          data-fx="0.76" data-fy="0.58" data-fs="0.3" data-mx="0.5" data-my="0.5" data-ms="0.2">
+          data-fx="0.76" data-fy="0.58" data-fs="0.3" data-mx="0.5" data-my="0.23" data-ms="0.15" data-mflow="">
           <Link className="case-jump" href={`/work/${prev.id}/`} data-cursor="Open">
             <span className="mono dim">← Previous · {prev.number}</span>
             <span className="h-lg">{prev.short}</span>

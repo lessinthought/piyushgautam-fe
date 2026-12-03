@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { profile } from "@/lib/data";
 import { scrollToId } from "@/lib/scroll";
 import { BookButton } from "./book-button";
@@ -34,6 +34,31 @@ export function Hud() {
     return () => window.clearInterval(id);
   }, []);
 
+  // The strips behind the top and bottom rows take the colour of the section under them.
+  const top = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const tint = (el: HTMLDivElement | null) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const under = document.elementsFromPoint(window.innerWidth * 0.4, r.top + r.height / 2).find((n) => n.closest("main"));
+      el.classList.toggle("is-flip", !!under?.closest(".flip"));
+    };
+    const read = () => { raf = 0; tint(top.current); tint(bottom.current); };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
+    const settle = window.setTimeout(read, 400); // after the route's first layout
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      window.clearTimeout(settle);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light");
     const onKey = (e: KeyboardEvent) => {
@@ -62,6 +87,10 @@ export function Hud() {
   };
 
   return (
+    <>
+    {/* frosted strips behind the two rows; separate from the header, whose blend mode would swallow them */}
+    <div ref={top} className="hud-bar is-top" aria-hidden="true" />
+    <div ref={bottom} className="hud-bar is-bottom" aria-hidden="true" />
     <header className="hud">
       <div className="hud-progress" aria-hidden="true"><i data-hud="progress" /></div>
 
@@ -94,5 +123,6 @@ export function Hud() {
 
       <BookButton className="hud-item hud-book">Book a call <span aria-hidden="true">↗</span></BookButton>
     </header>
+    </>
   );
 }
